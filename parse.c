@@ -2,29 +2,23 @@
 
 #include "pushswap.h"
 
-#include <stdio.h>
-
-int main(int argc, char **argv)
+bool parse(int argc, char **argv, t_stack *a, t_bench *bench)
 {
 	int i;
 
 	i = 1;
-	if (isflag(argv) > 0)
-	{
-		printf("%s || ", argv[1]);
+	bench->flag = isflag(argv[1])
+	if (bench->flag > 0)
 		i++;
-	}
-	else
-		printf("--adaptive || ");
-	if (argc < 2 || isnum(argc, argv, i) == 1)
-	{
-		printf("Error");
-		return (1);
-	}
+	if (argc < 1 + i || !isnum(argc, argv, i))
+		return (false);
 	while (i < argc)
 	{
-		atoi_list(argv[i]);
+		if (!atoi_list(argv[i], a))
+			return (false);
 		i++;
 	}
-	return (0);
+	if (has_duplicates(a->root))
+		return (false);
+	return (true);
 }

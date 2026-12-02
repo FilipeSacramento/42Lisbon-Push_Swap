@@ -2,22 +2,56 @@
 
 #include "pushswap.h"
 
-t_numlist *makelist(int num)
+t_node *makenode(int num)
 {
-    t_numlist   *nlist;
+    t_node   *stacknode;
 
-    nlist = malloc(sizeof(t_numlist));
-    if (!nlist)
+    stacknode = malloc(sizeof(t_node));
+    if (!stacknode)
         return (NULL);
-    nlist->number = num;
-    nlist->next = NULL;
+    stacknode->number = num;
+    stacknode->index = 0;
+    stacknode->next = NULL;
+    return (stacknode);
 }
 
-void    listadd(t_numlist **makelist, int num)
+t_node	*stacklast(t_node *stack)
 {
-    int i;
+	if (!stack)
+		return (NULL);
+	while (stack->next != NULL)
+		stack = stack->next;
+	return (stack);
+}
 
-    i = 1;
-    if (isflag(argv) != 0)
-        i++;
+void	free_stack(t_stack *stack)
+{
+	t_node	*tmp;
+
+	if (!stack)
+		return ;
+	while (stack->root)
+	{
+		tmp = stack->root->next;
+		free(stack->root);
+		stack->root = tmp;
+	}
+	stack->size = 0;
+}
+
+bool    stackadd(t_stack *stack, int num)
+{
+    t_node *new_node;
+
+    if (!stack)
+        return (false);
+	new_node = makenode(num);
+	if (!new_node)
+		return (false);
+	if (!stack->root)
+		stack->root = new_node;
+	else
+		stacklast(stack->root)->next = new_node;
+	stack->size++;
+    return (true);
 }

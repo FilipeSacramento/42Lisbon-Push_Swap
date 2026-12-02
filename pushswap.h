@@ -4,18 +4,57 @@
 # define PUSHSWAP_H
 
 # include <unistd.h>
-# include <stdarg.h>
+# include <stdlib.h>
+# include <stdbool.h>
+# include <limits.h>
 
-typedef struct s_numlist
+typedef struct	s_bench
 {
-    int number;
-    struct s_numlist *next;
-}   t_numlist;
+	int		flag;
+	int		bench_mode;
+	int		total_ops;
+	int		sa;
+	int		sb;
+	int		ss;
+	int		pa;
+	int		pb;
+	int		ra;
+	int		rb;
+	int		rr;
+	int		rra;
+	int		rrb;
+	int		rrr;
+	double	disorder;
+}	t_bench;
 
-int isnum(int argc, char **argv, int i);
-int isrepeat(int argc, char **argv);
-int isflag(char **argv);
-void print_nbrs(char *str);
-void atoi_list(char *str);
+typedef struct	s_node
+{
+	int number;
+	int index;
+	struct s_node *next;
+}	t_node;
+
+typedef struct	s_stack
+{
+	struct s_node *root;
+	int size;
+}	t_stack;
+
+typedef struct	s_disorder
+{
+	int	total;
+	int	errors;
+}	t_disorder;
+
+bool	parse(int argc, char **argv, t_stack *a, t_bench *bench);
+int		isflag(char **argv);
+bool	isnum(int argc, char **argv, int i);
+bool	atoi_list(char *str, t_stack *a);
+bool	has_duplicates(t_node *root);
+
+t_node	*makenode(int num);
+t_node	*stacklast(t_node *stack);
+bool	stackadd(t_stack *stack, int num);
+void	free_stack(t_stack *stack);
 
 #endif

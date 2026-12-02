@@ -2,12 +2,10 @@
 
 static int ft_isdigit(char c)
 {
-    if ((c >= '0' && c <= '9') || c == '-' || c == '+')
-        return(1); 
-	return(0);
+    return (c >= '0' && c <= '9');
 }
 
-static long ft_atoi(const char *nptr)
+static bool ft_atoi(const char *nptr, int *out)
 {
 	int     i;
 	long	nbr;
@@ -24,33 +22,33 @@ static long ft_atoi(const char *nptr)
 	}
 	while (ft_isdigit(nptr[i]))
 	{
-		nbr = nbr * 10 + nptr[i] - '0';
+		nbr = nbr * 10 + (nptr[i] - '0');
+		if ((neg == 1 && nbr > INT_MAX) || (neg == -1 && (-nbr) < INT_MIN))
+			return (false);
 		i++;
 	}
-	return (nbr * neg);
+	*out = (int)(nbr * neg);
+	return (true);
 }
 
-#include <stdio.h>
-
-void atoi_list(char *str)
+void atoi_list(char *str, t_stack *a)
 {
 	int i;
+	int num;
 
 	i = 0;
 	while(str[i])
 	{
-		if (ft_isdigit(str[i]) && (!ft_isdigit(str[i - 1]) || i == 0))
-			printf("%ld|", ft_atoi(str + i));
+		if ((ft_isdigit(str[i]) || str[i] == '-' || str[i] == '+')
+			&& (i == 0 || str[i - 1] == ' '))
+		{
+			if (!ft_atoi_safe(str + i, &num))
+				return (false);
+			if (!stackadd(a, val))
+				return (false);
+		}
 		i++;
 	}
+	return (true);
 }
-
-// int main(int argc, char **argv)
-// {
-// 	int i = 1;
-
-// 	while (i < argc)
-// 		add_nbrs(argv[i++]);
-// 	return(0);
-// }
 
