@@ -47,14 +47,14 @@ typedef struct	s_disorder
 }	t_disorder;
 
 bool	parse(int argc, char **argv, t_stack *a, t_bench *bench);
-int		isflag(char **argv);
+int		isflag(char *arg);
 bool	isnum(int argc, char **argv, int i);
 bool	atoi_list(char *str, t_stack *a);
-bool	has_duplicates(t_node *root);
+bool	isduplicate(t_node *root);
 
 t_node	*makenode(int num);
 t_node	*stacklast(t_node *stack);
 bool	stackadd(t_stack *stack, int num);
-void	free_stack(t_stack *stack);
+void	freestack(t_stack *stack);
 
 #endif

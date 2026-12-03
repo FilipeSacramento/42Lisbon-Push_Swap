@@ -6,10 +6,13 @@ FLAGS	= -Wall -Wextra -Werror
 AR		= ar rcs
 RM		= rm -f
 
-SRCS	=	parse.c \
-			isnum.c \
+SRCS	=	atoi_list.c \
+			isduplicate.c \
 			isflag.c \
-			atoi_list.c \
+			isnum.c \
+			main.c \
+			makelist.c \
+			parse.c \
 
 
 OBJS = $(SRCS:.c=.o)

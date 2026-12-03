@@ -31,7 +31,7 @@ static bool ft_atoi(const char *nptr, int *out)
 	return (true);
 }
 
-void atoi_list(char *str, t_stack *a)
+bool	atoi_list(char *str, t_stack *a)
 {
 	int i;
 	int num;
@@ -42,9 +42,9 @@ void atoi_list(char *str, t_stack *a)
 		if ((ft_isdigit(str[i]) || str[i] == '-' || str[i] == '+')
 			&& (i == 0 || str[i - 1] == ' '))
 		{
-			if (!ft_atoi_safe(str + i, &num))
+			if (!ft_atoi(str + i, &num))
 				return (false);
-			if (!stackadd(a, val))
+			if (!stackadd(a, num))
 				return (false);
 		}
 		i++;

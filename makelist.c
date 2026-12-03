@@ -24,7 +24,7 @@ t_node	*stacklast(t_node *stack)
 	return (stack);
 }
 
-void	free_stack(t_stack *stack)
+void	freestack(t_stack *stack)
 {
 	t_node	*tmp;
 

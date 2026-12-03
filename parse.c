@@ -7,7 +7,7 @@ bool parse(int argc, char **argv, t_stack *a, t_bench *bench)
 	int i;
 
 	i = 1;
-	bench->flag = isflag(argv[1])
+	bench->flag = isflag(argv[1]);
 	if (bench->flag > 0)
 		i++;
 	if (argc < 1 + i || !isnum(argc, argv, i))
@@ -18,7 +18,7 @@ bool parse(int argc, char **argv, t_stack *a, t_bench *bench)
 			return (false);
 		i++;
 	}
-	if (has_duplicates(a->root))
+	if (isduplicate(a->root))
 		return (false);
 	return (true);
 }
