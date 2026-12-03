@@ -13,6 +13,7 @@ SRCS	=	atoi_list.c \
 			main.c \
 			makelist.c \
 			parse.c \
+			disorder.c \
 
 
 OBJS = $(SRCS:.c=.o)

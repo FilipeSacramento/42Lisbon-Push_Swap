@@ -57,4 +57,6 @@ t_node	*stacklast(t_node *stack);
 bool	stackadd(t_stack *stack, int num);
 void	freestack(t_stack *stack);
 
+double	disorder_calc(t_stack *a);
+
 #endif

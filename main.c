@@ -44,13 +44,14 @@ int main(int argc, char **argv)
 	t_node *teststruct;
 
 	printf("\n-----------------------------------\n");
-	printf("Algorithm used: [%i]\n", bench.flag);
+	printf("\nAlgorithm used: <%i>\n", bench.flag);
 	teststruct = a.root;
 	while (teststruct)
 	{
 		printf("[%i] ", teststruct->number);
 		teststruct = teststruct->next;
 	}
+	printf("\nTotal Disorder: (%f%%)\n", disorder_calc(&a));
 	printf("\n-----------------------------------\n");
 	// Tester End
 
