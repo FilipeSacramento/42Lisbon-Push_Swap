@@ -22,6 +22,8 @@ static void	init_structs(t_stack *a, t_stack *b, t_bench *bench)
 	bench->disorder = 0.0;
 }
 
+#include <stdio.h>
+
 int main(int argc, char **argv)
 {
     t_stack a;
@@ -37,5 +39,20 @@ int main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (1);
     }
+
+	// Tester
+	t_node *teststruct;
+
+	printf("\n-----------------------------------\n");
+	printf("Algorithm used: [%i]\n", bench.flag);
+	teststruct = a.root;
+	while (teststruct)
+	{
+		printf("[%i] ", teststruct->number);
+		teststruct = teststruct->next;
+	}
+	printf("\n-----------------------------------\n");
+	// Tester End
+
     return (0);
 }
