@@ -1,4 +1,14 @@
-
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   pushswap.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/14 18:36:15 by filigome          #+#    #+#             */
+/*   Updated: 2026/12/14 20:42:24 by filigome         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef PUSHSWAP_H
 # define PUSHSWAP_H
@@ -47,7 +57,7 @@ typedef struct	s_disorder
 }	t_disorder;
 
 bool	parse(int argc, char **argv, t_stack *a, t_bench *bench);
-int		isflag(char *arg);
+int		isflag(char **argv, t_bench *bench);
 bool	isnum(int argc, char **argv, int i);
 bool	atoi_list(char *str, t_stack *a);
 bool	isduplicate(t_node *root);

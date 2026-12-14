@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/14 18:36:35 by filigome          #+#    #+#             */
+/*   Updated: 2026/12/14 20:26:37 by filigome         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "pushswap.h"
 
@@ -44,6 +55,7 @@ int main(int argc, char **argv)
 	t_node *teststruct;
 
 	printf("\n-----------------------------------\n");
+	printf("\nBench Mode: <%i>\n", bench.bench_mode);
 	printf("\nAlgorithm used: <%i>\n", bench.flag);
 	teststruct = a.root;
 	while (teststruct)

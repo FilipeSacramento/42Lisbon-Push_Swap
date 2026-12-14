@@ -1,4 +1,14 @@
-
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/14 18:36:21 by filigome          #+#    #+#             */
+/*   Updated: 2026/12/14 20:37:21 by filigome         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "pushswap.h"
 
@@ -6,11 +16,8 @@ bool parse(int argc, char **argv, t_stack *a, t_bench *bench)
 {
 	int i;
 
-	i = 1;
-	bench->flag = isflag(argv[1]);
-	if (bench->flag > 0)
-		i++;
-	if (argc < 1 + i || !isnum(argc, argv, i))
+	i = isflag(argv, bench);
+	if (i < 0 || argc < 1 + i || !isnum(argc, argv, i))
 		return (false);
 	while (i < argc)
 	{
