@@ -53,8 +53,8 @@ bool    stackadd(t_stack *stack, int num)
 {
     t_node *new_node;
 
-    if (!stack)
-        return (false);
+	if (!stack)
+		return (false);
 	new_node = makenode(num);
 	if (!new_node)
 		return (false);

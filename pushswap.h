@@ -19,6 +19,18 @@
 # include <stdbool.h>
 # include <limits.h>
 
+# define SA 0
+# define SB 1
+# define SS 2
+# define PA 3
+# define PB 4
+# define RA 5
+# define RB 6
+# define RR 7
+# define RRA 8
+# define RRB 9
+# define RRR 10
+
 typedef struct	s_bench
 {
 	int		flag;
@@ -51,6 +63,13 @@ typedef struct	s_stack
 	int size;
 }	t_stack;
 
+typedef struct	s_info
+{
+	struct s_stack *a;
+	struct s_stack *b;
+	struct s_bench *bench;
+}	t_info;
+
 typedef struct	s_disorder
 {
 	int	total;
@@ -72,5 +91,22 @@ void	sort_stack(t_stack *a, t_stack *b, t_bench *bench);
 
 double	disorder_calc(t_stack *a);
 int disorder_strat(t_bench bench);
+
+void	op_stack(int op, t_stack *a, t_stack *b, t_bench *bench);
+int		op_n_stack(int op, int n, t_info *info);
+
+int		find_insert_pos(t_stack *b, int number);
+int		find_max_pos(t_stack *b);
+void	rotate_b_to_pos(t_stack *a, t_stack *b,t_bench *bench, int pos);
+void	rotate_b_to_max(t_stack *a, t_stack *b, t_bench *bench);
+void	insertion_sort(t_stack *a, t_stack *b, t_bench *bench);
+
+void 	chunk_sort(t_stack *a, t_stack *b, t_bench *bench);
+
+void	radix_sort(t_stack *a, t_stack *b, t_bench *bench);
+
+void	normalize_stack(t_stack *a);
+
+void add_op_bench(int op, t_bench *bench);
 
 #endif

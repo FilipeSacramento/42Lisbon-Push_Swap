@@ -17,19 +17,19 @@ void	sort_stack(t_stack *a, t_stack *b, t_bench *bench)
 	t_node *stack_a;
 	int strategy;
 
+	normalize_stack(a);
 	strategy = disorder_strat(*bench);
-	(void)b; // <----- REMOVE ISTO QD ADICIONARES O ALGORITMO
-	if (strategy == 1)
+	if (strategy == 1 )
 	{
-		// ALGORITMO SIMPLES
+		insertion_sort(a, b, bench);
 	}
 	else if (strategy == 2)
 	{
-		// ALGORITMO MEDIO
+		chunk_sort(a, b, bench);
 	}
 	else if (strategy == 3)
 	{
-		// ALGORITMO COMPLEX
+		radix_sort(a, b, bench);
 	}
 	stack_a = a->root;
 	while (stack_a)

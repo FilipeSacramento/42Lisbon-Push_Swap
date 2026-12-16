@@ -12,6 +12,33 @@
 
 #include "pushswap.h"
 
+void add_op_bench(int op, t_bench *bench)
+{
+	if (op == SA)
+		bench->sa++;
+	if (op == SB)
+		bench->sb++;
+	if (op == SS)
+		bench->ss++;
+	if (op == PA)
+		bench->pa++;
+	if (op == PB)
+		bench->pb++;
+	if (op == RA)
+		bench->ra++;
+	if (op == RB)
+		bench->rb++;
+	if (op == RR)
+		bench->rr++;
+	if (op == RRA)
+		bench->rra++;
+	if (op == RRB)
+		bench->rrb++;
+	if (op == RRR)
+		bench->rrr++;
+	bench->total_ops++;
+}
+
 void	bench_print(t_bench bench)
 {
 	ft_printf("\n[bench] disorder:\t%i.", (int)(bench.disorder * 100) % 100);

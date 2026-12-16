@@ -16,6 +16,8 @@ static void	init_structs(t_stack *a, t_stack *b, t_bench *bench)
 {
 	a->root = NULL;
 	b->root = NULL;
+	a->size = 0;
+	b->size = 0;
 	bench->flag = 0;
 	bench->bench_mode = 0;
 	bench->total_ops = 0;

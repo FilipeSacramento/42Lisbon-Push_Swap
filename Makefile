@@ -29,7 +29,12 @@ SRCS	=	atoi_list.c \
 			parse.c \
 			disorder.c \
 			bench.c \
-			sortstack.c
+			sortstack.c \
+			normalize.c \
+			simple.c \
+			medium.c \
+			complex.c \
+			operations.c \
 
 OBJS = $(SRCS:.c=.o)
 
@@ -50,7 +55,7 @@ clean:
 
 fclean: clean
 	$(RM) $(NAME)
-	$(MAKE) -C $(LIBFT_DIR) fclean
+	$(MAKE) -C $(PRINTF_DIR) fclean
 
 re: fclean all
 	$(MAKE) all
