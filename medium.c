@@ -14,7 +14,7 @@ static int	max(int a, int b)
 	return (b);
 }
 
-static int	get_rotation(int pos, int size)
+int	get_rotation(int pos, int size)
 {
 	if (pos <= size / 2)
 		return (pos);
