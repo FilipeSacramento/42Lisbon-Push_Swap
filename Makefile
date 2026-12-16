@@ -6,15 +6,19 @@
 #    By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 18:37:07 by filigome          #+#    #+#              #
-#    Updated: 2026/12/14 20:39:59 by filigome         ###   ########.fr        #
+#    Updated: 2026/12/16 00:07:09 by filigome         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME	= ft_pushswap.a
+NAME	= push_swap
 CC		= cc
 FLAGS	= -Wall -Wextra -Werror
-AR		= ar rcs
 RM		= rm -f
+
+PRINTF_DIR = printf
+PRINTF = $(PRINTF_DIR)/libftprintf.a
+
+INCLUDES = -I $(PRINTF_DIR)
 
 SRCS	=	atoi_list.c \
 			isduplicate.c \
@@ -24,24 +28,31 @@ SRCS	=	atoi_list.c \
 			makelist.c \
 			parse.c \
 			disorder.c \
-
+			bench.c \
+			sortstack.c
 
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(AR) $(NAME) $(OBJS)
+$(NAME): $(PRINTF) $(OBJS)
+	$(CC) $(FLAGS) $(OBJS) $(PRINTF) -o $(NAME)
+
+$(PRINTF):
+	$(MAKE) -C $(PRINTF_DIR)
 
 %.o: %.c
-	$(CC) $(FLAGS) -c $< -o $@
+	$(CC) $(FLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
 	$(RM) $(OBJS)
+	$(MAKE) -C $(PRINTF_DIR) clean
 
 fclean: clean
 	$(RM) $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
+	$(MAKE) all
 
 .PHONY: all clean fclean re

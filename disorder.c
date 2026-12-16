@@ -6,7 +6,7 @@
 /*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:37:40 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/14 18:37:42 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/16 00:03:15 by filigome         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,4 +38,14 @@ double	disorder_calc(t_stack *a)
 	if (dis.total == 0)
 		return (0.0);
 	return ((double)dis.errors / (double)dis.total);
+}
+
+int disorder_strat(t_bench bench)
+{
+	if (bench.disorder < 0.2)
+		return (1);
+	else if (bench.disorder < 0.5)
+		return (2);
+	else
+		return (3);
 }

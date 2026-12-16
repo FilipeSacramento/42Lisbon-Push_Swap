@@ -6,13 +6,14 @@
 /*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:36:15 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/14 20:42:24 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/16 00:05:46 by filigome         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSHSWAP_H
 # define PUSHSWAP_H
 
+# include "ft_printf.h"
 # include <unistd.h>
 # include <stdlib.h>
 # include <stdbool.h>
@@ -61,12 +62,15 @@ int		isflag(char **argv, t_bench *bench);
 bool	isnum(int argc, char **argv, int i);
 bool	atoi_list(char *str, t_stack *a);
 bool	isduplicate(t_node *root);
+void	bench_print(t_bench bench);
 
 t_node	*makenode(int num);
 t_node	*stacklast(t_node *stack);
 bool	stackadd(t_stack *stack, int num);
 void	freestack(t_stack *stack);
+void	sort_stack(t_stack *a, t_stack *b, t_bench *bench);
 
 double	disorder_calc(t_stack *a);
+int disorder_strat(t_bench bench);
 
 #endif

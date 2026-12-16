@@ -6,7 +6,7 @@
 /*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:36:21 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/14 20:37:21 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/15 23:41:45 by filigome         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,6 @@ bool parse(int argc, char **argv, t_stack *a, t_bench *bench)
 	}
 	if (isduplicate(a->root))
 		return (false);
+	bench->disorder = disorder_calc(a);
 	return (true);
 }
