@@ -12,16 +12,16 @@
 
 #include "pushswap.h"
 
-static int ft_isdigit(char c)
+static int	ft_isdigit(char c)
 {
-    return (c >= '0' && c <= '9');
+	return (c >= '0' && c <= '9');
 }
 
-static bool ft_atoi(const char *nptr, int *out)
+static bool	ft_atoi(const char *nptr, int *out)
 {
-	int     i;
+	int		i;
 	long	nbr;
-	int     neg;
+	int		neg;
 
 	i = 0;
 	nbr = 0;
@@ -45,11 +45,11 @@ static bool ft_atoi(const char *nptr, int *out)
 
 bool	atoi_list(char *str, t_stack *a)
 {
-	int i;
-	int num;
+	int	i;
+	int	num;
 
 	i = 0;
-	while(str[i])
+	while (str[i])
 	{
 		if ((ft_isdigit(str[i]) || str[i] == '-' || str[i] == '+')
 			&& (i == 0 || str[i - 1] == ' '))
@@ -63,4 +63,3 @@ bool	atoi_list(char *str, t_stack *a)
 	}
 	return (true);
 }
-

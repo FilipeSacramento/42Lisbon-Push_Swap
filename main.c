@@ -6,7 +6,7 @@
 /*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:36:35 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/16 00:06:12 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/19 21:21:27 by filigome         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,23 +35,35 @@ static void	init_structs(t_stack *a, t_stack *b, t_bench *bench)
 	bench->disorder = 0.0;
 }
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
-    t_stack a;
-    t_stack b;
-    t_bench bench;
+	t_stack	a;
+	t_stack	b;
+	t_bench	bench;
 
-    if (argc < 2)
-        return (1);
-    init_structs(&a, &b, &bench);
+	if (argc < 2)
+		return (1);
+	init_structs(&a, &b, &bench);
 	if (!parse(argc, argv, &a, &bench))
-    {
-    	freestack(&a);
+	{
+		freestack(&a);
 		write(2, "Error\n", 6);
 		return (1);
-    }
+	}
 	sort_stack(&a, &b, &bench);
+	
+	//TESTER NUMBER PRINT
+	t_node	*stack_a;
+
+	stack_a = a.root;
+	while (stack_a)
+	{
+		ft_printf("[%i] ", stack_a->number);
+		stack_a = stack_a->next;
+	}
+	//TESTER NUMBER PRINT END
+	
 	if (bench.bench_mode == 1)
 		bench_print(bench);
-    return (0);
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 23:57:28 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/16 00:08:48 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/19 21:34:43 by filigome         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,19 @@
 
 void	sort_stack(t_stack *a, t_stack *b, t_bench *bench)
 {
-	t_node *stack_a;
-	int strategy;
+	int		autostrat;
+	int		strat;
 
 	normalize_stack(a);
-	strategy = disorder_strat(*bench);
-	if (strategy == 1 )
-	{
+	strat = bench->flag;
+	autostrat = disorder_strat(*bench);
+	if (strat == 2
+		|| ((strat == 0 || strat == 1) && autostrat == 1))
 		insertion_sort(a, b, bench);
-	}
-	else if (strategy == 2)
-	{
+	else if (strat == 3
+		|| ((strat == 0 || strat == 1) && autostrat == 2))
 		chunk_sort(a, b, bench);
-	}
-	else if (strategy == 3)
-	{
+	else if (strat == 4
+		|| ((strat == 0 || strat == 1) && autostrat == 3))
 		radix_sort(a, b, bench);
-	}
-	stack_a = a->root;
-	while (stack_a)
-	{
-		ft_printf("[%i] ", stack_a->number);
-		stack_a = stack_a->next;
-	}
 }

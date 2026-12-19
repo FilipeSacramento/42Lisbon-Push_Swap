@@ -6,15 +6,15 @@
 /*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:36:21 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/15 23:41:45 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/19 21:08:43 by filigome         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pushswap.h"
 
-bool parse(int argc, char **argv, t_stack *a, t_bench *bench)
+bool	parse(int argc, char **argv, t_stack *a, t_bench *bench)
 {
-	int i;
+	int	i;
 
 	i = isflag(argv, bench);
 	if (i < 0 || argc < 1 + i || !isnum(argc, argv, i))

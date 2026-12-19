@@ -6,15 +6,15 @@
 /*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:37:20 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/14 18:37:23 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/19 21:13:02 by filigome         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pushswap.h"
 
-bool isnum(int argc, char **argv, int i)
+bool	isnum(int argc, char **argv, int i)
 {
-    int		j;
+	int		j;
 	bool	has_digit;
 
 	while (i < argc)

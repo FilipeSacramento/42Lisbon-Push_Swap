@@ -6,13 +6,13 @@
 /*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 18:07:19 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/16 00:03:04 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/19 21:52:02 by filigome         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pushswap.h"
 
-void add_op_bench(int op, t_bench *bench)
+void	add_op_bench(int op, t_bench *bench)
 {
 	if (op == SA)
 		bench->sa++;
@@ -41,7 +41,7 @@ void add_op_bench(int op, t_bench *bench)
 
 void	bench_print(t_bench bench)
 {
-	ft_printf("\n[bench] disorder:\t%i.", (int)(bench.disorder * 100) % 100);
+	ft_printf("\n[bench] disorder:\t%i.", (int)(bench.disorder * 100));
 	ft_printf("%i%%", (int)(bench.disorder * 10000) % 100);
 	if (bench.flag == 4)
 		ft_printf("\n[bench] strategy:\tComplex / O(n log n)");

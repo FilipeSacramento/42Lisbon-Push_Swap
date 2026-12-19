@@ -6,7 +6,7 @@
 /*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:36:15 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/16 00:05:46 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/19 21:18:35 by filigome         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@
 # define RRB 9
 # define RRR 10
 
-typedef struct	s_bench
+typedef struct s_bench
 {
 	int		flag;
 	int		bench_mode;
@@ -50,27 +50,27 @@ typedef struct	s_bench
 	double	disorder;
 }	t_bench;
 
-typedef struct	s_node
+typedef struct s_node
 {
-	int number;
-	int index;
-	struct s_node *next;
+	int				number;
+	int				index;
+	struct s_node	*next;
 }	t_node;
 
-typedef struct	s_stack
+typedef struct s_stack
 {
-	struct s_node *root;
-	int size;
+	struct s_node	*root;
+	int				size;
 }	t_stack;
 
-typedef struct	s_info
+typedef struct s_info
 {
-	struct s_stack *a;
-	struct s_stack *b;
-	struct s_bench *bench;
+	struct s_stack	*a;
+	struct s_stack	*b;
+	struct s_bench	*bench;
 }	t_info;
 
-typedef struct	s_disorder
+typedef struct s_disorder
 {
 	int	total;
 	int	errors;
@@ -90,23 +90,23 @@ void	freestack(t_stack *stack);
 void	sort_stack(t_stack *a, t_stack *b, t_bench *bench);
 
 double	disorder_calc(t_stack *a);
-int disorder_strat(t_bench bench);
+int		disorder_strat(t_bench bench);
 
 void	op_stack(int op, t_stack *a, t_stack *b, t_bench *bench);
 int		op_n_stack(int op, int n, t_info *info);
 
 int		find_insert_pos(t_stack *b, int number);
 int		find_max_pos(t_stack *b);
-void	rotate_b_to_pos(t_stack *a, t_stack *b,t_bench *bench, int pos);
+void	rotate_b_to_pos(t_stack *a, t_stack *b, t_bench *bench, int pos);
 void	rotate_b_to_max(t_stack *a, t_stack *b, t_bench *bench);
 void	insertion_sort(t_stack *a, t_stack *b, t_bench *bench);
 
-void 	chunk_sort(t_stack *a, t_stack *b, t_bench *bench);
+void	chunk_sort(t_stack *a, t_stack *b, t_bench *bench);
 
 void	radix_sort(t_stack *a, t_stack *b, t_bench *bench);
 
 void	normalize_stack(t_stack *a);
 
-void add_op_bench(int op, t_bench *bench);
+void	add_op_bench(int op, t_bench *bench);
 
 #endif
