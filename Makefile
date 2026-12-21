@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+         #
+#    By: dmadeira <dmadeira@student.42lisboa.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 18:37:07 by filigome          #+#    #+#              #
-#    Updated: 2026/12/19 21:06:44 by filigome         ###   ########.fr        #
+#    Updated: 2026/12/21 17:07:13 by dmadeira         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,8 +33,10 @@ SRCS	=	atoi_list.c \
 			normalize.c \
 			simple.c \
 			medium.c \
+			medium_utils.c \
 			complex.c \
 			operations.c \
+			operations_utils.c \
 
 OBJS = $(SRCS:.c=.o)
 

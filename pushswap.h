@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pushswap.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: dmadeira <dmadeira@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 18:36:15 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/19 21:18:35 by filigome         ###   ########.fr       */
+/*   Created: 2026/12/14 18:36:15 by dmadeira          #+#    #+#             */
+/*   Updated: 2026/12/21 17:06:56 by dmadeira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,11 @@ void	sort_stack(t_stack *a, t_stack *b, t_bench *bench);
 double	disorder_calc(t_stack *a);
 int		disorder_strat(t_bench bench);
 
+void	swap(int op, t_stack *a, t_stack *b);
+void	push(int op, t_stack *a, t_stack *b);
+void	rotate(int op, t_stack *a, t_stack *b);
+void	r_rotate(int op, t_stack *a, t_stack *b);
+
 void	op_stack(int op, t_stack *a, t_stack *b, t_bench *bench);
 int		op_n_stack(int op, int n, t_info *info);
 
@@ -100,6 +105,11 @@ int		find_max_pos(t_stack *b);
 void	rotate_b_to_pos(t_stack *a, t_stack *b, t_bench *bench, int pos);
 void	rotate_b_to_max(t_stack *a, t_stack *b, t_bench *bench);
 void	insertion_sort(t_stack *a, t_stack *b, t_bench *bench);
+
+int		min(int a, int b);
+int		max(int a, int b);
+int		get_rotation(int pos, int size);
+t_info	init_info(t_stack *a, t_stack *b, t_bench *bench, t_info *info);
 
 void	chunk_sort(t_stack *a, t_stack *b, t_bench *bench);
 

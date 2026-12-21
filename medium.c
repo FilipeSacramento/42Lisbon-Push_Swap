@@ -3,35 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: dmadeira <dmadeira@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 21:07:52 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/19 21:08:17 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:01:45 by dmadeira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pushswap.h"
-
-static int	min(int a, int b)
-{
-	if (a < b)
-		return (a);
-	return (b);
-}
-
-static int	max(int a, int b)
-{
-	if (a > b)
-		return (a);
-	return (b);
-}
-
-int	get_rotation(int pos, int size)
-{
-	if (pos <= size / 2)
-		return (pos);
-	return (pos - size);
-}
 
 static void	rotate_to_pos(int pa, int pb, t_info *info)
 {
@@ -102,14 +81,6 @@ static void	process_chunk(int chunk, int size, t_info *info)
 		op_stack(PB, info->a, info->b, info->bench);
 		pos_a = find_chunk_pos(info->a, chunk, size);
 	}
-}
-
-t_info	init_info(t_stack *a, t_stack *b, t_bench *bench, t_info *info)
-{
-	info->a = a;
-	info->b = b;
-	info->bench = bench;
-	return (*info);
 }
 
 void	chunk_sort(t_stack *a, t_stack *b, t_bench *bench)
