@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   short.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: dmadeira <dmadeira@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 21:09:44 by filigome          #+#    #+#             */
-/*   Updated: 2026/12/19 21:09:45 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:39:22 by dmadeira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ static void	push_min(t_stack *a, t_stack *b, t_bench *bench)
 	op_stack(PB, a, b, bench);
 }
 
-void	sort_short(t_stack *a, t_stack *b, t_bench *bench)
+void	short_sort(t_stack *a, t_stack *b, t_bench *bench)
 {
 	if (a->size == 2)
 		sort_two(a, b, bench);

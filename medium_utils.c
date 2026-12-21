@@ -6,20 +6,20 @@
 /*   By: dmadeira <dmadeira@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 17:01:28 by dmadeira          #+#    #+#             */
-/*   Updated: 2026/12/21 17:02:04 by dmadeira         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:17:06 by dmadeira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pushswap.h"
 
-static int	min(int a, int b)
+int	min(int a, int b)
 {
 	if (a < b)
 		return (a);
 	return (b);
 }
 
-static int	max(int a, int b)
+int	max(int a, int b)
 {
 	if (a > b)
 		return (a);

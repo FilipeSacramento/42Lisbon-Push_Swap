@@ -6,7 +6,7 @@
 /*   By: dmadeira <dmadeira@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:36:15 by dmadeira          #+#    #+#             */
-/*   Updated: 2026/12/21 17:06:56 by dmadeira         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:39:59 by dmadeira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,6 +114,8 @@ t_info	init_info(t_stack *a, t_stack *b, t_bench *bench, t_info *info);
 void	chunk_sort(t_stack *a, t_stack *b, t_bench *bench);
 
 void	radix_sort(t_stack *a, t_stack *b, t_bench *bench);
+
+void	short_sort(t_stack *a, t_stack *b, t_bench *bench);
 
 void	normalize_stack(t_stack *a);
 

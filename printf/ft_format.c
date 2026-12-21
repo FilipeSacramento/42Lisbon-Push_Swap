@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_format.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: dmadeira <dmadeira@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 19:32:02 by filigome          #+#    #+#             */
-/*   Updated: 2026/11/14 23:22:51 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:36:13 by dmadeira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	ft_putcharcount(char c)
 {
-	return (write(1, &c, 1));
+	return (write(2, &c, 1));
 }
 
 int	ft_putstrcount(char *c)
@@ -22,11 +22,11 @@ int	ft_putstrcount(char *c)
 	int	i;
 
 	if (!c)
-		return (write(1, "(null)", 6));
+		return (write(2, "(null)", 6));
 	i = 0;
 	while (c[i])
 	{
-		write (1, &c[i], 1);
+		write (2, &c[i], 1);
 		i++;
 	}
 	return (i);
@@ -38,7 +38,7 @@ int	ft_putnbrcount(int n)
 
 	i = 0;
 	if (n == -2147483648)
-		return (write(1, "-2147483648", 11));
+		return (write(2, "-2147483648", 11));
 	if (n < 0)
 	{
 		i += ft_putcharcount('-');

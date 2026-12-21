@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_formathex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: filigome <filigome@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: dmadeira <dmadeira@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 21:50:39 by filigome          #+#    #+#             */
-/*   Updated: 2026/11/14 23:41:23 by filigome         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:36:07 by dmadeira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,8 @@ int	ft_putptrcount(unsigned long ptr)
 
 	i = 0;
 	if (!ptr)
-		return (write(1, "(nil)", 5));
-	i = write(1, "0x", 2);
+		return (write(2, "(nil)", 5));
+	i = write(2, "0x", 2);
 	i += ft_puthexptrcount(ptr);
 	return (i);
 }

@@ -6,7 +6,7 @@
 #    By: dmadeira <dmadeira@student.42lisboa.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/14 18:37:07 by filigome          #+#    #+#              #
-#    Updated: 2026/12/21 17:07:13 by dmadeira         ###   ########.fr        #
+#    Updated: 2026/12/21 17:40:18 by dmadeira         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,6 +35,7 @@ SRCS	=	atoi_list.c \
 			medium.c \
 			medium_utils.c \
 			complex.c \
+			short.c \
 			operations.c \
 			operations_utils.c \
 
